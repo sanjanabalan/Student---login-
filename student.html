@@ -1,0 +1,650 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Portal</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body.student-page {
+            font-family: 'Inter', sans-serif;
+            background: #180B12;
+            color: #F8EAF0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .student-page::before {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            background: #7D294A;
+            filter: blur(130px);
+            opacity: 0.22;
+            top: -100px;
+            right: -80px;
+            pointer-events: none;
+        }
+
+        .student-page::after {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: #C08497;
+            filter: blur(150px);
+            opacity: 0.12;
+            bottom: -100px;
+            left: 180px;
+            pointer-events: none;
+        }
+
+        .student-layout {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* SIDEBAR */
+
+        .student-sidebar {
+            width: 250px;
+            background: rgba(43, 17, 31, 0.94);
+            border-right: 1px solid rgba(217, 173, 145, 0.15);
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+        }
+
+        .student-logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #D9AD91;
+            margin-bottom: 8px;
+        }
+
+        .student-logo span {
+            color: #F8EAF0;
+        }
+
+        .sidebar-subtitle {
+            color: #B99AA7;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 48px;
+        }
+
+        .sidebar-heading {
+            color: #A98C99;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin: 0 0 15px 12px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+            color: #D5BFC8;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: linear-gradient(110deg, #7D294A, #4A172D);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(125, 41, 74, 0.3);
+        }
+
+        .sidebar-icon {
+            font-size: 19px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 16px;
+            border: 1px solid rgba(217, 173, 145, 0.18);
+            background: rgba(125, 41, 74, 0.13);
+            border-radius: 14px;
+        }
+
+        .sidebar-bottom p {
+            font-size: 12px;
+            color: #D9AD91;
+            line-height: 1.7;
+        }
+
+        /* MAIN CONTENT */
+
+        .student-main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 35px 45px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .topbar p {
+            color: #B99AA7;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .logout-btn {
+            padding: 12px 22px;
+            border: 1px solid rgba(217, 173, 145, 0.4);
+            background: rgba(125, 41, 74, 0.3);
+            color: #F8EAF0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #A33D62;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(163, 61, 98, 0.3);
+        }
+
+        /* WELCOME CARD */
+
+        .welcome-card {
+            padding: 35px;
+            border-radius: 22px;
+            background: linear-gradient(115deg, #552039, #7D294A, #411629);
+            border: 1px solid rgba(217, 173, 145, 0.2);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+            animation: fadeUp 0.7s ease;
+        }
+
+        .welcome-card::after {
+            content: "✦";
+            position: absolute;
+            right: 55px;
+            top: 5px;
+            font-size: 130px;
+            color: rgba(255, 255, 255, 0.09);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .welcome-label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #E8C6C9;
+            margin-bottom: 15px;
+        }
+
+        .welcome-card h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p {
+            color: #F0D9E1;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            margin: 35px 0 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 20px;
+        }
+
+        .section-heading p {
+            font-size: 12px;
+            color: #B99AA7;
+            margin-top: 7px;
+        }
+
+        /* INFORMATION CARDS */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: rgba(74, 23, 45, 0.55);
+            border: 1px solid rgba(217, 173, 145, 0.16);
+            padding: 23px;
+            border-radius: 17px;
+            transition: 0.3s;
+            animation: fadeUp 0.8s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-7px);
+            background: rgba(125, 41, 74, 0.45);
+            border-color: #C08497;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-card .card-icon {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            font-size: 13px;
+            color: #D9AD91;
+            margin-bottom: 9px;
+        }
+
+        .info-card p {
+            color: #F8EAF0;
+            font-size: 16px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        /* PROFILE SECTION */
+
+        .profile-section {
+            background: rgba(43, 17, 31, 0.85);
+            border: 1px solid rgba(217, 173, 145, 0.2);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.16);
+        }
+
+        .profile-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #D9AD91, #7D294A);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+        }
+
+        .profile-title h2 {
+            font-size: 19px;
+        }
+
+        .profile-title p {
+            font-size: 12px;
+            color: #B99AA7;
+            margin-top: 5px;
+        }
+
+        #profileDetails {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .profile-item {
+            padding: 17px;
+            background: rgba(125, 41, 74, 0.15);
+            border: 1px solid rgba(217, 173, 145, 0.13);
+            border-radius: 12px;
+            transition: 0.3s;
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-item:hover {
+            border-color: #C08497;
+            transform: translateY(-3px);
+        }
+
+        .profile-item strong {
+            display: block;
+            color: #D9AD91;
+            font-size: 11px;
+            margin-bottom: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .profile-item span {
+            color: #F8EAF0;
+            font-size: 14px;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        /* FOOTER */
+
+        .student-footer {
+            text-align: center;
+            color: #927887;
+            font-size: 11px;
+            padding: 20px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 950px) {
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .student-main {
+                padding: 30px 25px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .student-sidebar {
+                width: 75px;
+                padding: 25px 10px;
+                align-items: center;
+            }
+
+            .student-logo {
+                font-size: 16px;
+            }
+
+            .sidebar-subtitle,
+            .sidebar-heading,
+            .sidebar-link span:last-child,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .sidebar-link {
+                justify-content: center;
+                padding: 14px 10px;
+                width: 48px;
+            }
+
+            .student-main {
+                margin-left: 75px;
+                width: calc(100% - 75px);
+                padding: 22px 15px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #profileDetails {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-card {
+                padding: 25px 20px;
+            }
+
+            .welcome-card h1 {
+                font-size: 23px;
+            }
+
+            .topbar h2 {
+                font-size: 18px;
+            }
+
+            .logout-btn {
+                padding: 10px 13px;
+                font-size: 12px;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="student-page">
+
+    <div class="student-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="student-sidebar">
+
+            <div class="student-logo">
+                STUDENT<span>HUB.</span>
+            </div>
+
+            <p class="sidebar-subtitle">YOUR LEARNING SPACE</p>
+
+            <p class="sidebar-heading">MAIN MENU</p>
+
+            <a href="#overview" class="sidebar-link active">
+                <span class="sidebar-icon">⌂</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="#profile" class="sidebar-link">
+                <span class="sidebar-icon">♙</span>
+                <span>My Profile</span>
+            </a>
+
+            <div class="sidebar-bottom">
+                <p>✦ Keep learning.</p>
+                <p>Keep growing.</p>
+                <p>Your future starts here!</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="student-main">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div>
+                    <h2>Student Dashboard</h2>
+                    <p>Welcome to your personal learning space.</p>
+                </div>
+
+                <button class="logout-btn" onclick="logout()">
+                    ↪ Logout
+                </button>
+
+            </header>
+
+
+            <!-- WELCOME SECTION -->
+
+            <section class="welcome-card" id="overview">
+
+                <div class="welcome-label">
+                    ✦ STUDENT PORTAL
+                </div>
+
+                <h1>Welcome, <span id="welcomeName">Student</span>! 👋</h1>
+
+                <p>
+                    Every day is a new opportunity to learn something
+                    meaningful. Explore your academic information and
+                    keep moving towards your goals.
+                </p>
+
+            </section>
+
+
+            <!-- QUICK INFORMATION -->
+
+            <div class="section-heading">
+
+                <h2>Your Academic Overview</h2>
+
+                <p>Your personal academic information at a glance.</p>
+
+            </div>
+
+
+            <section class="info-grid">
+
+                <div class="info-card">
+
+                    <div class="card-icon">🎓</div>
+
+                    <h3>Student ID</h3>
+
+                    <p id="summaryStudentId">Loading...</p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="card-icon">🏫</div>
+
+                    <h3>Department</h3>
+
+                    <p id="summaryDepartment">Loading...</p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <div class="card-icon">📚</div>
+
+                    <h3>Academic Year</h3>
+
+                    <p id="summaryYear">Loading...</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE -->
+
+            <section id="profile">
+
+                <div class="profile-section">
+
+                    <div class="profile-title">
+
+                        <div class="profile-avatar">👤</div>
+
+                        <div>
+                            <h2>My Profile</h2>
+                            <p>Your registered student information</p>
+                        </div>
+
+                    </div>
+
+                    <div id="profileDetails">
+                        Loading student details...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="student-footer">
+                © 2026 StudentHub | Student Management System
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+    <script>
+        // Display the logged-in username
+        const savedUsername = localStorage.getItem("username");
+
+        if (savedUsername) {
+            document.getElementById("welcomeName").textContent = savedUsername;
+        }
+
+        // Highlight the selected sidebar link
+        document.querySelectorAll(".sidebar-link").forEach(link => {
+
+            link.addEventListener("click", function() {
+
+                document.querySelectorAll(".sidebar-link").forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

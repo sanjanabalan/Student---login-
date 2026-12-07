@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduManage | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="admin-page burgundy-admin">
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <span>EduManage</span>
+            </div>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-navigation">
+
+                <a href="#overview" class="sidebar-link active">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#addStudent" class="sidebar-link">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Add Student</span>
+                </a>
+
+                <a href="#studentRecords" class="sidebar-link">
+                    <i class="fas fa-users"></i>
+                    <span>Student Records</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-mini-profile">
+
+                    <div class="admin-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <strong id="adminUsername">Administrator</strong>
+                        <small>System Admin</small>
+                    </div>
+
+                </div>
+
+                <button class="sidebar-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="admin-main">
+
+            <!-- TOPBAR -->
+
+            <header class="admin-topbar">
+
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage your student information</p>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="admin-status">
+                        <span class="status-dot"></span>
+                        System Online
+                    </span>
+
+                    <div class="topbar-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <div class="admin-content">
+
+                <!-- WELCOME BANNER -->
+
+                <section class="welcome-banner" id="overview">
+
+                    <div>
+
+                        <span class="welcome-small">
+                            WELCOME BACK, ADMIN
+                        </span>
+
+                        <h1>Manage Your Students ✨</h1>
+
+                        <p>
+                            Your complete student management workspace.
+                            Keep track of records and academic information.
+                        </p>
+
+                    </div>
+
+                    <div class="welcome-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+
+                <section class="stats-grid">
+
+                    <div class="stat-card purple-card">
+
+                        <div class="stat-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+
+                        <div>
+                            <p>Total Students</p>
+                            <h2 id="totalStudents">0</h2>
+                            <small>Registered students</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card pink-card">
+
+                        <div class="stat-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+
+                        <div>
+                            <p>Departments</p>
+                            <h2 id="totalDepartments">0</h2>
+                            <small>Unique departments</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card blue-card">
+
+                        <div class="stat-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+
+                        <div>
+                            <p>Academic Years</p>
+                            <h2 id="totalYears">0</h2>
+                            <small>Unique year levels</small>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ADD STUDENT -->
+
+                <section class="admin-panel" id="addStudent">
+
+                    <div class="panel-heading">
+
+                        <div class="panel-title-group">
+
+                            <div class="form-heading-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+
+                            <div>
+                                <h2>Add New Student</h2>
+                                <p>Enter the student's information below.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="studentForm">
+
+                        <div class="student-form-grid">
+
+                            <div class="form-field">
+                                <label for="newUsername">
+                                    Username *
+                                </label>
+
+                                <input type="text"
+                                    id="newUsername"
+                                    placeholder="Enter username"
+                                    required>
+                            </div>
+
+
+                            <div class="form-field">
+                                <label for="newPassword">
+                                    Password *
+                                </label>
+
+                                <input type="password"
+                                    id="newPassword"
+                                    placeholder="Create password"
+                                    required>
+                            </div>
+
+
+                            <div class="form-field">
+                                <label for="newEmail">
+                                    Email Address *
+                                </label>
+
+                                <input type="email"
+                                    id="newEmail"
+                                    placeholder="student@example.com"
+                                    required>
+                            </div>
+
+
+                            <div class="form-field">
+                                <label for="rollNumber">
+                                    Roll Number *
+                                </label>
+
+                                <input type="text"
+                                    id="rollNumber"
+                                    placeholder="Enter roll number"
+                                    required>
+                            </div>
+
+
+                            <div class="form-field">
+                                <label for="studentName">
+                                    Student Name *
+                                </label>
+
+                                <input type="text"
+                                    id="studentName"
+                                    placeholder="Enter full name"
+                                    required>
+                            </div>
+
+
+                            <div class="form-field">
+                                <label for="department">
+                                    Department *
+                                </label>
+
+                                <input type="text"
+                                    id="department"
+                                    placeholder="Enter department"
+                                    required>
+                            </div>
+
+
+                            <div class="form-field">
+                                <label for="year">
+                                    Academic Year *
+                                </label>
+
+                                <input type="number"
+                                    id="year"
+                                    placeholder="Enter year"
+                                    min="1"
+                                    max="10"
+                                    required>
+                            </div>
+
+
+                            <div class="form-field">
+                                <label for="phone">
+                                    Phone Number
+                                </label>
+
+                                <input type="text"
+                                    id="phone"
+                                    placeholder="Enter phone number">
+                            </div>
+
+
+                            <div class="form-field full-width">
+                                <label for="address">
+                                    Address
+                                </label>
+
+                                <textarea
+                                    id="address"
+                                    placeholder="Enter student address"></textarea>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button type="reset" class="clear-button">
+                                <i class="fas fa-eraser"></i>
+                                Clear Form
+                            </button>
+
+                            <button type="submit" class="primary-action">
+                                <i class="fas fa-user-plus"></i>
+                                Add Student
+                            </button>
+
+                        </div>
+
+                        <p id="studentMessage"
+                            role="status"
+                            aria-live="polite"></p>
+
+                    </form>
+
+                </section>
+
+
+                <!-- STUDENT RECORDS -->
+
+                <section class="admin-panel" id="studentRecords">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Student Records</h2>
+                            <p>View, search, edit and manage student details.</p>
+                        </div>
+
+                        <button onclick="loadStudents()"
+                            class="refresh-button"
+                            type="button">
+
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-toolbar">
+
+                        <div class="search-box">
+
+                            <i class="fas fa-search"></i>
+
+                            <input
+                                type="text"
+                                id="searchStudent"
+                                placeholder="Search by student name or roll number">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="admin-table-wrapper">
+
+                        <table class="admin-table">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>ROLL NUMBER</th>
+                                    <th>STUDENT NAME</th>
+                                    <th>EMAIL</th>
+                                    <th>DEPARTMENT</th>
+                                    <th>YEAR</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentTableBody">
+
+                                <tr>
+                                    <td colspan="7">
+                                        Loading student records...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <footer class="admin-footer">
+                    © 2026 EduManage | Student Management System
+                    <br>
+                    Designed with ❤️
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+    <script>
+        // Display logged-in admin username
+        const adminName = localStorage.getItem("username");
+
+        if (adminName) {
+            document.getElementById("adminUsername").textContent = adminName;
+        }
+
+        // Sidebar active navigation
+        document.querySelectorAll(".sidebar-link").forEach(link => {
+            link.addEventListener("click", function() {
+
+                document.querySelectorAll(".sidebar-link")
+                    .forEach(item => item.classList.remove("active"));
+
+                this.classList.add("active");
+            });
+        });
+    </script>
+
+</body>
+</html>

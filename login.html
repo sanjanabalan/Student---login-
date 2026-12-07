@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduManage | Login</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="premium-login burgundy-login">
+
+    <!-- Floating Background Effects -->
+    <div class="rose-orb orb-one"></div>
+    <div class="rose-orb orb-two"></div>
+    <div class="rose-orb orb-three"></div>
+
+    <main class="burgundy-login-wrapper">
+
+        <!-- LEFT BRAND SECTION -->
+
+        <section class="burgundy-brand-panel">
+
+            <div class="burgundy-brand">
+
+                <div class="burgundy-brand-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+
+                <span>EduManage</span>
+
+            </div>
+
+            <div class="burgundy-brand-content">
+
+                <span class="burgundy-tag">
+                    YOUR ACADEMIC COMPANION
+                </span>
+
+                <h1>
+                    Shape Your<br>
+                    Future With<br>
+                    <span>Knowledge.</span>
+                </h1>
+
+                <p>
+                    A smarter way to manage student information,
+                    academic records and educational progress.
+                </p>
+
+                <div class="burgundy-features">
+
+                    <div>
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Smart Student Management</span>
+                    </div>
+
+                    <div>
+                        <i class="fas fa-chart-line"></i>
+                        <span>Academic Performance Tracking</span>
+                    </div>
+
+                    <div>
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure Authentication</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="burgundy-brand-footer">
+                <i class="fas fa-heart"></i>
+                Empowering Education Through Technology
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+
+        <section class="burgundy-form-panel">
+
+            <div class="burgundy-login-card">
+
+                <div class="burgundy-login-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <div class="burgundy-heading">
+
+                    <span>WELCOME BACK</span>
+
+                    <h2>Sign In</h2>
+
+                    <p>
+                        Please enter your account details to continue.
+                    </p>
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+
+                <form id="loginForm">
+
+                    <div class="burgundy-field">
+
+                        <label for="username">
+                            Username
+                        </label>
+
+                        <div class="burgundy-input">
+
+                            <i class="fas fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="username"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="burgundy-field">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="burgundy-input">
+
+                            <i class="fas fa-key"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="burgundy-password-toggle"
+                                id="togglePassword"
+                                aria-label="Show password"
+                            >
+                                <i class="fas fa-eye" id="eyeIcon"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="burgundy-signin-button">
+
+                        <span>Sign In</span>
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <p
+                        id="loginMessage"
+                        class="burgundy-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+
+                <div class="burgundy-security">
+
+                    <i class="fas fa-shield-halved"></i>
+
+                    Your information is protected with secure authentication.
+
+                </div>
+
+            </div>
+
+
+            <p class="burgundy-copyright">
+                © 2026 EduManage | Student Management System
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- EXISTING AUTHENTICATION SCRIPT -->
+
+    <script src="script.js"></script>
+
+
+    <!-- SHOW / HIDE PASSWORD -->
+
+    <script>
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", function () {
+
+            const password =
+                document.getElementById("password");
+
+            const icon =
+                document.getElementById("eyeIcon");
+
+            const hidden = password.type === "password";
+
+            password.type = hidden ? "text" : "password";
+
+            icon.classList.toggle("fa-eye", !hidden);
+
+            icon.classList.toggle("fa-eye-slash", hidden);
+
+            togglePassword.setAttribute(
+                "aria-label",
+                hidden ? "Hide password" : "Show password"
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1415 @@
+
+/* =========================================
+   EDUMANAGE - BURGUNDY & ROSE GOLD
+========================================= */
+
+:root {
+    --bg-main: #180B12;
+    --bg-secondary: #240D18;
+    --sidebar-bg: #2B111F;
+    --card-bg: #351625;
+
+    --burgundy: #4A172D;
+    --wine: #7D294A;
+    --rose: #C08497;
+    --rose-light: #E8C6B8;
+    --gold: #D9AD91;
+
+    --text-main: #FFF7F5;
+    --text-muted: #D5B8C1;
+
+    --border-glass: rgba(232, 198, 184, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* =========================================
+   LOGIN PAGE BACKGROUND
+========================================= */
+
+.burgundy-login {
+    min-height: 100vh;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 15% 15%, #542039, transparent 42%),
+        radial-gradient(ellipse at 85% 85%, #56253B, transparent 42%),
+        #180B12;
+}
+
+.rose-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(3px);
+    pointer-events: none;
+    z-index: -1;
+    animation: roseFloat 9s ease-in-out infinite alternate;
+}
+
+.orb-one {
+    width: 220px;
+    height: 220px;
+    top: 5%;
+    left: 7%;
+    background: radial-gradient(circle, #C08497, transparent 70%);
+    opacity: 0.35;
+}
+
+.orb-two {
+    width: 280px;
+    height: 280px;
+    bottom: 2%;
+    right: 4%;
+    background: radial-gradient(circle, #9F4567, transparent 70%);
+    opacity: 0.35;
+    animation-delay: 2s;
+}
+
+.orb-three {
+    width: 150px;
+    height: 150px;
+    top: 65%;
+    left: 40%;
+    background: radial-gradient(circle, #E8C6B8, transparent 70%);
+    opacity: 0.2;
+    animation-delay: 4s;
+}
+
+@keyframes roseFloat {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(30px, -25px) scale(1.15);
+    }
+}
+
+/* =========================================
+   MAIN LOGIN LAYOUT
+========================================= */
+
+.burgundy-login-wrapper {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 660px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    position: relative;
+    z-index: 1;
+
+    border: 1px solid var(--border-glass);
+    border-radius: 26px;
+    overflow: hidden;
+
+    background: rgba(36, 13, 24, 0.8);
+    backdrop-filter: blur(22px);
+
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+
+    animation: loginAppear 0.8s ease both;
+}
+
+@keyframes loginAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   LEFT BRAND PANEL
+========================================= */
+
+.burgundy-brand-panel {
+    padding: 55px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        #4A172D,
+        #682540,
+        #321321
+    );
+}
+
+.burgundy-brand-panel::before {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -130px;
+    top: 120px;
+
+    border: 1px solid rgba(232, 198, 184, 0.18);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(232, 198, 184, 0.035),
+        0 0 0 70px rgba(232, 198, 184, 0.025);
+}
+
+.burgundy-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+
+    position: relative;
+    z-index: 1;
+}
+
+.burgundy-brand-icon {
+    width: 49px;
+    height: 49px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 14px;
+
+    color: #240D18;
+    background: linear-gradient(135deg, #C08497, #E8C6B8);
+
+    box-shadow: 0 8px 25px rgba(192, 132, 151, 0.3);
+}
+
+.burgundy-brand-content {
+    position: relative;
+    z-index: 1;
+}
+
+.burgundy-tag {
+    color: var(--rose-light);
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    font-weight: bold;
+}
+
+.burgundy-brand-content h1 {
+    color: white;
+    font-size: clamp(35px, 4vw, 48px);
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.burgundy-brand-content h1 span {
+    color: var(--rose-light);
+}
+
+.burgundy-brand-content p {
+    color: #E8CDD5;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 390px;
+}
+
+.burgundy-features {
+    margin-top: 35px;
+    display: grid;
+    gap: 18px;
+}
+
+.burgundy-features div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: #F9E8ED;
+    font-size: 13px;
+}
+
+.burgundy-features i {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    color: var(--rose-light);
+    background: rgba(232, 198, 184, 0.13);
+}
+
+.burgundy-brand-footer {
+    color: var(--rose-light);
+    font-size: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.burgundy-brand-footer i {
+    margin-right: 7px;
+}
+
+/* =========================================
+   RIGHT LOGIN PANEL
+========================================= */
+
+.burgundy-form-panel {
+    padding: 50px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(24, 11, 18, 0.65);
+}
+
+.burgundy-login-card {
+    width: 100%;
+    max-width: 390px;
+
+    padding: 35px;
+
+    border-radius: 22px;
+    border: 1px solid var(--border-glass);
+
+    background: rgba(74, 23, 45, 0.52);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+.burgundy-login-icon {
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+    place-items: center;
+
+    color: #240D18;
+    font-size: 21px;
+
+    border-radius: 16px;
+
+    background: linear-gradient(135deg, #C08497, #E8C6B8);
+
+    box-shadow: 0 8px 25px rgba(192, 132, 151, 0.3);
+
+    margin-bottom: 25px;
+}
+
+.burgundy-heading span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.burgundy-heading h2 {
+    color: white;
+    font-size: 29px;
+    margin: 12px 0;
+}
+
+.burgundy-heading p {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.burgundy-field {
+    margin-bottom: 22px;
+}
+
+.burgundy-field label {
+    display: block;
+    color: var(--rose-light);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.burgundy-input {
+    height: 53px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 15px;
+
+    border: 1px solid rgba(192, 132, 151, 0.3);
+    border-radius: 11px;
+
+    background: rgba(24, 11, 18, 0.8);
+
+    transition: 0.3s ease;
+}
+
+.burgundy-input:focus-within {
+    border-color: var(--gold);
+
+    box-shadow: 0 0 18px rgba(192, 132, 151, 0.2);
+
+    transform: translateY(-2px);
+}
+
+.burgundy-input > i {
+    color: var(--rose);
+    font-size: 15px;
+}
+
+.burgundy-input input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: white;
+
+    padding: 0;
+    margin: 0;
+
+    box-shadow: none;
+}
+
+.burgundy-input input:focus {
+    box-shadow: none;
+}
+
+.burgundy-input input::placeholder {
+    color: #B58A9B;
+    font-size: 12px;
+}
+
+.burgundy-password-toggle {
+    padding: 5px;
+
+    color: var(--rose-light);
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+}
+
+.burgundy-password-toggle:hover {
+    color: white;
+    transform: none;
+}
+
+/* =========================================
+   SIGN IN BUTTON
+========================================= */
+
+.burgundy-signin-button {
+    width: 100%;
+    height: 54px;
+
+    margin-top: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    border: none;
+    border-radius: 11px;
+
+    color: #240D18;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        110deg,
+        #A65D78,
+        #D9AD91,
+        #E8C6B8
+    );
+
+    box-shadow: 0 8px 25px rgba(192, 132, 151, 0.25);
+
+    transition: 0.3s ease;
+}
+
+.burgundy-signin-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 30px rgba(192, 132, 151, 0.4);
+}
+
+.burgundy-signin-button i {
+    transition: transform 0.3s ease;
+}
+
+.burgundy-signin-button:hover i {
+    transform: translateX(5px);
+}
+
+.burgundy-message {
+    min-height: 20px;
+    color: #FCA5A5;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.burgundy-security {
+    border-top: 1px solid var(--border-glass);
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    text-align: center;
+
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.burgundy-security i {
+    color: var(--gold);
+    margin-right: 5px;
+}
+
+.burgundy-copyright {
+    color: #B58A9B;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 22px;
+}
+
+/* =========================================
+   RESPONSIVE LOGIN PAGE
+========================================= */
+
+@media (max-width: 850px) {
+
+    .burgundy-login {
+        padding: 20px;
+    }
+
+    .burgundy-login-wrapper {
+        max-width: 480px;
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .burgundy-brand-panel {
+        display: none;
+    }
+
+    .burgundy-form-panel {
+        padding: 35px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .burgundy-login {
+        padding: 12px;
+    }
+
+    .burgundy-form-panel {
+        padding: 25px 12px;
+    }
+
+    .burgundy-login-card {
+        padding: 25px 18px;
+    }
+
+    .burgundy-heading h2 {
+        font-size: 24px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rose-orb,
+    .burgundy-login-wrapper,
+    .burgundy-login-card {
+        animation: none;
+    }
+
+    * {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   EDUMANAGE ADMIN DASHBOARD
+   BURGUNDY & ROSE GOLD
+========================================= */
+
+.burgundy-admin {
+    background: #180B12;
+    color: #FFF7F5;
+    min-height: 100vh;
+}
+
+/* DASHBOARD LAYOUT */
+
+.burgundy-admin .admin-layout {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* SIDEBAR */
+
+.burgundy-admin .admin-sidebar {
+    width: 255px;
+    min-width: 255px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+
+    padding: 28px 19px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(43, 17, 31, 0.97);
+    border-right: 1px solid rgba(232, 198, 184, 0.17);
+
+    backdrop-filter: blur(20px);
+}
+
+.burgundy-admin .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+
+    margin-bottom: 55px;
+    padding: 0 8px;
+}
+
+.burgundy-admin .sidebar-logo {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+
+    color: #240D18;
+    background: linear-gradient(135deg, #C08497, #E8C6B8);
+
+    box-shadow: 0 5px 20px rgba(192, 132, 151, 0.25);
+}
+
+.burgundy-admin .sidebar-label {
+    color: #B58A9B;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    margin-bottom: 17px;
+    padding: 0 12px;
+}
+
+.burgundy-admin .sidebar-navigation {
+    display: grid;
+    gap: 10px;
+}
+
+.burgundy-admin .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 14px;
+
+    color: #D5B8C1;
+    font-size: 13px;
+    text-decoration: none;
+
+    border-radius: 11px;
+    transition: all 0.3s ease;
+}
+
+.burgundy-admin .sidebar-link i {
+    width: 20px;
+    text-align: center;
+    color: #C08497;
+}
+
+.burgundy-admin .sidebar-link:hover,
+.burgundy-admin .sidebar-link.active {
+    color: white;
+
+    background: linear-gradient(
+        100deg,
+        rgba(192, 132, 151, 0.23),
+        rgba(125, 41, 74, 0.24)
+    );
+
+    transform: translateX(5px);
+}
+
+.burgundy-admin .sidebar-link.active {
+    border-left: 3px solid #D9AD91;
+}
+
+/* SIDEBAR PROFILE */
+
+.burgundy-admin .sidebar-bottom {
+    margin-top: auto;
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(232, 198, 184, 0.15);
+}
+
+.burgundy-admin .admin-mini-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.burgundy-admin .admin-avatar,
+.burgundy-admin .topbar-avatar {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: #240D18;
+    background: linear-gradient(135deg, #C08497, #E8C6B8);
+}
+
+.burgundy-admin .admin-mini-profile strong {
+    display: block;
+    color: white;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.burgundy-admin .admin-mini-profile small {
+    display: block;
+    color: #B58A9B;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.burgundy-admin .sidebar-logout {
+    width: 100%;
+    padding: 12px;
+
+    color: #F2B6C6;
+    background: rgba(192, 132, 151, 0.12);
+
+    border: 1px solid rgba(192, 132, 151, 0.18);
+    border-radius: 9px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.burgundy-admin .sidebar-logout:hover {
+    background: rgba(192, 132, 151, 0.25);
+    transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+
+.burgundy-admin .admin-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.burgundy-admin .admin-topbar {
+    height: 85px;
+    padding: 15px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    background: rgba(36, 13, 24, 0.94);
+    border-bottom: 1px solid rgba(232, 198, 184, 0.15);
+
+    backdrop-filter: blur(18px);
+}
+
+.burgundy-admin .admin-topbar h2 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.burgundy-admin .admin-topbar p {
+    color: #BFA0AC;
+    font-size: 11px;
+}
+
+.burgundy-admin .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.burgundy-admin .admin-status {
+    color: #E8C6B8;
+    font-size: 12px;
+}
+
+.burgundy-admin .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 7px;
+
+    border-radius: 50%;
+    background: #86EFAC;
+    box-shadow: 0 0 10px #86EFAC;
+}
+
+.burgundy-admin .admin-content {
+    width: 100%;
+    max-width: 1500px;
+    padding: 32px 35px;
+    margin: auto;
+}
+
+/* WELCOME BANNER */
+
+.burgundy-admin .welcome-banner {
+    min-height: 185px;
+    padding: 32px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-radius: 20px;
+    border: 1px solid rgba(232, 198, 184, 0.2);
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(192, 132, 151, 0.32),
+            transparent 35%
+        ),
+        linear-gradient(110deg, #4A172D, #71304B);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+
+    animation: adminFadeIn 0.7s ease both;
+
+    scroll-margin-top: 105px;
+}
+
+.burgundy-admin .welcome-small {
+    color: #E8C6B8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.burgundy-admin .welcome-banner h1 {
+    color: white;
+    font-size: 27px;
+    margin: 14px 0;
+}
+
+.burgundy-admin .welcome-banner p {
+    color: #E8CDD5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.burgundy-admin .welcome-icon {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: #E8C6B8;
+    font-size: 40px;
+
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(232, 198, 184, 0.2);
+
+    animation: adminFloat 4s ease-in-out infinite;
+}
+
+/* STATISTICS */
+
+.burgundy-admin .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 28px 0;
+}
+
+.burgundy-admin .stat-card {
+    padding: 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 17px;
+
+    background: rgba(74, 23, 45, 0.7);
+    border: 1px solid rgba(232, 198, 184, 0.17);
+    border-radius: 17px;
+
+    backdrop-filter: blur(15px);
+
+    transition: 0.35s ease;
+
+    animation: adminFadeIn 0.7s ease both;
+}
+
+.burgundy-admin .stat-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.burgundy-admin .stat-card:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+.burgundy-admin .stat-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #C08497;
+
+    box-shadow: 0 15px 35px rgba(192, 132, 151, 0.16);
+}
+
+.burgundy-admin .stat-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 15px;
+
+    background: rgba(192, 132, 151, 0.15);
+    color: #E8C6B8;
+
+    font-size: 21px;
+}
+
+.burgundy-admin .stat-card p {
+    color: #D5B8C1;
+    font-size: 12px;
+}
+
+.burgundy-admin .stat-card h2 {
+    color: white;
+    font-size: 29px;
+    margin: 6px 0;
+}
+
+.burgundy-admin .stat-card small {
+    color: #B58A9B;
+    font-size: 10px;
+}
+
+/* PANELS */
+
+.burgundy-admin .admin-panel {
+    padding: 27px;
+    margin-bottom: 25px;
+
+    background: rgba(43, 17, 31, 0.88);
+    border: 1px solid rgba(232, 198, 184, 0.17);
+    border-radius: 18px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+
+    scroll-margin-top: 105px;
+
+    animation: adminFadeIn 0.7s ease both;
+}
+
+.burgundy-admin .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.burgundy-admin .panel-heading h2 {
+    color: white;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.burgundy-admin .panel-heading p {
+    color: #BFA0AC;
+    font-size: 11px;
+}
+
+.burgundy-admin .panel-title-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.burgundy-admin .form-heading-icon {
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    color: #E8C6B8;
+    background: rgba(192, 132, 151, 0.16);
+    border-radius: 13px;
+}
+
+/* STUDENT FORM */
+
+.burgundy-admin .student-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.burgundy-admin .form-field label {
+    display: block;
+    color: #E8C6B8;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.burgundy-admin .form-field input,
+.burgundy-admin .form-field textarea {
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px;
+
+    color: white;
+    font-size: 12px;
+
+    background: rgba(24, 11, 18, 0.8);
+    border: 1px solid rgba(192, 132, 151, 0.27);
+    border-radius: 9px;
+
+    outline: none;
+    margin: 0;
+
+    transition: 0.3s ease;
+}
+
+.burgundy-admin .form-field input:focus,
+.burgundy-admin .form-field textarea:focus {
+    border-color: #D9AD91;
+    box-shadow: 0 0 0 3px rgba(192, 132, 151, 0.1);
+}
+
+.burgundy-admin .form-field input::placeholder,
+.burgundy-admin .form-field textarea::placeholder {
+    color: #A77E8E;
+}
+
+.burgundy-admin .form-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.burgundy-admin .form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.burgundy-admin .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* BUTTONS */
+
+.burgundy-admin .primary-action,
+.burgundy-admin .clear-button,
+.burgundy-admin .refresh-button {
+    padding: 12px 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.burgundy-admin .primary-action {
+    color: #240D18;
+    border: none;
+
+    background: linear-gradient(
+        110deg,
+        #C08497,
+        #D9AD91,
+        #E8C6B8
+    );
+}
+
+.burgundy-admin .primary-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(192, 132, 151, 0.25);
+}
+
+.burgundy-admin .clear-button,
+.burgundy-admin .refresh-button {
+    color: #E8C6B8;
+    border: 1px solid rgba(192, 132, 151, 0.25);
+    background: rgba(125, 41, 74, 0.2);
+}
+
+.burgundy-admin .clear-button:hover,
+.burgundy-admin .refresh-button:hover {
+    background: rgba(192, 132, 151, 0.2);
+}
+
+/* SEARCH */
+
+.burgundy-admin .table-toolbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.burgundy-admin .search-box {
+    width: 100%;
+    max-width: 430px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 15px;
+
+    color: #C08497;
+    background: rgba(24, 11, 18, 0.8);
+
+    border: 1px solid rgba(192, 132, 151, 0.24);
+    border-radius: 10px;
+}
+
+.burgundy-admin .search-box input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+    margin: 0;
+
+    color: white;
+    background: transparent;
+
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.burgundy-admin .search-box input:focus {
+    box-shadow: none;
+}
+
+.burgundy-admin .search-box input::placeholder {
+    color: #A77E8E;
+}
+
+/* TABLE */
+
+.burgundy-admin .admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.burgundy-admin .admin-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+.burgundy-admin .admin-table th {
+    padding: 16px 12px;
+
+    color: #E8C6B8;
+    background: rgba(125, 41, 74, 0.35);
+
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    text-align: left;
+
+    border-bottom: 1px solid rgba(232, 198, 184, 0.2);
+}
+
+.burgundy-admin .admin-table td {
+    padding: 15px 12px;
+
+    color: #F4E6EA;
+    font-size: 12px;
+
+    border-bottom: 1px solid rgba(232, 198, 184, 0.1);
+}
+
+.burgundy-admin .admin-table tbody tr {
+    transition: 0.25s ease;
+}
+
+.burgundy-admin .admin-table tbody tr:hover {
+    background: rgba(192, 132, 151, 0.09);
+}
+
+.burgundy-admin .admin-table td button {
+    padding: 8px 11px;
+    margin: 2px;
+
+    color: #240D18;
+    background: linear-gradient(135deg, #C08497, #E8C6B8);
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.burgundy-admin .admin-table td button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.burgundy-admin .admin-table td button:last-child {
+    color: white;
+    background: #8B2949;
+}
+
+/* MESSAGES AND FOOTER */
+
+.burgundy-admin #studentMessage {
+    color: #A7F3D0;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.burgundy-admin .admin-footer {
+    padding: 22px;
+    text-align: center;
+    line-height: 2;
+    color: #A77E8E;
+    font-size: 11px;
+}
+
+/* ANIMATIONS */
+
+@keyframes adminFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes adminFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .burgundy-admin .admin-sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .burgundy-admin .admin-content {
+        padding: 25px 18px;
+    }
+
+    .burgundy-admin .stats-grid {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .burgundy-admin .admin-layout {
+        flex-direction: column;
+    }
+
+    .burgundy-admin .admin-sidebar {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        position: relative;
+        padding: 17px;
+    }
+
+    .burgundy-admin .sidebar-brand {
+        margin-bottom: 20px;
+    }
+
+    .burgundy-admin .sidebar-label,
+    .burgundy-admin .sidebar-bottom {
+        display: none;
+    }
+
+    .burgundy-admin .sidebar-navigation {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .burgundy-admin .sidebar-link {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .burgundy-admin .sidebar-link:hover {
+        transform: none;
+    }
+
+    .burgundy-admin .admin-topbar {
+        height: auto;
+        padding: 18px;
+    }
+
+    .burgundy-admin .admin-status {
+        display: none;
+    }
+
+    .burgundy-admin .admin-content {
+        padding: 18px 12px;
+    }
+
+    .burgundy-admin .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .burgundy-admin .welcome-banner {
+        padding: 23px;
+    }
+
+    .burgundy-admin .welcome-banner h1 {
+        font-size: 21px;
+    }
+
+    .burgundy-admin .welcome-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+
+    .burgundy-admin .admin-panel {
+        padding: 20px 13px;
+    }
+
+    .burgundy-admin .student-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .burgundy-admin .form-field.full-width {
+        grid-column: auto;
+    }
+
+    .burgundy-admin .panel-heading {
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .burgundy-admin .stat-card,
+    .burgundy-admin .welcome-icon {
+        animation: none;
+    }
+}
