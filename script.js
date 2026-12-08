@@ -192,9 +192,11 @@ if (studentForm) {
 
             }
 
-            message.textContent = "Student added successfully!";
+            showSuccessModal("Student added successfully!");
 
             studentForm.reset();
+
+            message.textContent = "";
 
             await loadStudents();
 
